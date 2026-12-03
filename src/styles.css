@@ -1,0 +1,258 @@
+/* ===== CSS VARIABLES: change a color here and it changes everywhere ===== */
+:root {
+  --bg: #faf5e8;
+  /* light vanilla page background */
+  --card: #f0e6cc;
+  /* slightly deeper beige for cards, buttons, table headers */
+  --text: #3b3226;
+  /* warm dark brown, easier on the eyes than pure black */
+  --accent: #8a5a2b;
+  /* caramel brown for links and the active button */
+  --border: #d9c9a3;
+  /* soft tan lines */
+  --error: #b42318;
+  --success: #2e7d4f;
+  --radius: 8px;
+  /* corners for cards and inputs */
+}
+
+/* ===== DARK MODE: used automatically if the visitor's device is set to dark ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #2a241c;
+    --card: #362e24;
+    --text: #f3ead7;
+    --accent: #e0b878;
+    --border: #54483a;
+    --error: #ff9b94;
+    --success: #7fd6a0;
+  }
+}
+
+/* ===== ELEMENT SELECTORS: style every tag of that type ===== */
+body {
+  position: relative;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background: var(--card);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 4px 0 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+input:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+pre {
+  background: var(--card);
+  padding: 8px;
+  overflow-x: auto;
+  border-radius: var(--radius);
+}
+
+/* ===== ID SELECTORS: style one specific element (#id) ===== */
+#about,
+#projects,
+#skills,
+#contact {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 5%;
+}
+
+/* ===== CLASS SELECTORS: style anything with that class (.class) ===== */
+/* Cascade demo (external version). The internal and inline versions in index.html win.
+   The background is a fixed light beige so the dark-blue text stays readable in dark mode too. */
+.notice {
+  color: gray;
+  font-size: 12px;
+  background: #f0e6cc;
+  margin: 0;
+  padding: 8px 5%;
+}
+
+/* FLEXBOX: header items sit in a row, with space between them */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px 5%;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+
+.brand {
+  margin: 0;
+}
+
+nav a {
+  margin-left: 16px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.avatar {
+  border-radius: 50%;
+  border: 3px solid var(--border);
+}
+
+/* ROUND BUTTONS: border-radius 999px makes the ends fully round (a "pill" shape) */
+.buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+/* GRID: project cards fill the row, as many as fit (at least 220px each) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+
+.card img {
+  border-radius: var(--radius);
+}
+
+.error {
+  color: var(--error);
+}
+
+.success {
+  color: var(--success);
+}
+
+.site-footer {
+  text-align: center;
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+
+/* ===== RESPONSIVE: on screens 600px wide or less, stack the header ===== */
+
+@media (max-width: 600px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav a {
+    margin: 0 16px 0 0;
+  }
+}
+
+/* BACKGROUND PICTURE THAT FADES INTO THE PAGE COLOR */
+body::before {
+  content: "";
+  position: absolute;
+  /* sits at the top of the page */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 500px;
+  /* how tall the picture area is */
+  z-index: -1;
+  /* behind all the content */
+  background-image:
+    linear-gradient(to bottom, transparent, var(--bg)),
+    /* top layer: fades into the page color */
+    url("/images/background.jpg");
+  /* bottom layer: your picture */
+  background-size: cover;
+  /* picture fills the area without stretching */
+  background-position: center;
+}
+
+/* BOTTOM BACKGROUND PICTURE THAT FADES UP INTO THE PAGE COLOR */
+body::after {
+  content: "";
+  position: absolute;
+  /* attached to the bottom of the page */
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 500px;
+  /* how tall the picture area is */
+  z-index: -1;
+  /* behind all the content */
+  background-image:
+    linear-gradient(to top, transparent, var(--bg)),
+    /* top layer: clear at the bottom, page color at the top */
+    url("/images/background.jpg");
+  /* bottom layer: your picture */
+  background-size: cover;
+  background-position: center bottom;
+}
